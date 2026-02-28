@@ -1,37 +1,29 @@
-# If you prefer the allow list template instead of the deny list, see community template:
-# https://github.com/github/gitignore/blob/main/community/Golang/Go.AllowList.gitignore
-#
-# Binaries for programs and plugins
-*.exe
-*.exe~
-*.dll
-*.so
-*.dylib
+# --- Kotlin/JVM ---
+*.class
+*.log
+*.pyc
 
-# Test binary, built with `go test -c`
-*.test
+# --- Gradle ---
+.gradle/
+build/
+gradle-app.setting
+!gradle-wrapper.jar
 
-# Code coverage profiles and other test artifacts
-*.out
-coverage.*
-*.coverprofile
-profile.cov
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+# Undantag: Om du vill dela körkonfigurationer (utan hemligheter)
+# !.idea/runConfigurations/
 
-# Dependency directories (remove the comment below to include it)
-# vendor/
-
-# Go workspace file
-go.work
-go.work.sum
-
-# env file
+# --- Miljövariabler & Hemligheter ---
 .env
+*.local
+.secrets
+.DS_Store
 
-# Editor/IDE
-# .idea/
-# .vscode/
-
-_debug_bin
-__debug_bin
-cmd/api/__debug_bin3538567064
-.antigravity/debug_bin
+# --- Ktor / Logs ---
+/logs
+/target
