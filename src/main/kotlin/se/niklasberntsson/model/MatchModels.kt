@@ -28,10 +28,16 @@ enum class MatchStatus {
 }
 
 @Serializable
+enum class MatchType {
+    SINGLE, DOUBLE
+}
+
+@Serializable
 data class MatchConfig(
     val maxSets: Int,
     val timeBased: Boolean,
-    val tieBreak: Boolean
+    val tieBreak: Boolean,
+    val matchType: MatchType = MatchType.SINGLE
 )
 
 @Serializable

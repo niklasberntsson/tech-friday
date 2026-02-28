@@ -26,6 +26,5 @@ Same endpoints as single match but with the following differences:
 ## Considerations
 
 * There will be more types of matches in the future. **This needs to be considered when designing the API.**
-
 * The score update endpoint will be used for both regular sets and time based matches.
 * A match can be private (only visible to participants) or public (visible to all users in the facility).

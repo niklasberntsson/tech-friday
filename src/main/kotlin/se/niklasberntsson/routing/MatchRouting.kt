@@ -6,6 +6,7 @@ import io.ktor.server.request.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import se.niklasberntsson.model.Match
+import se.niklasberntsson.model.MatchSet
 import se.niklasberntsson.service.MatchService
 
 fun Route.matchRouting(matchService: MatchService) {
@@ -21,15 +22,34 @@ fun Route.matchRouting(matchService: MatchService) {
         }
 
         post {
-            val match = call.receive<Match>()
-            val createdMatch = matchService.createMatch(match)
-            call.respond(HttpStatusCode.Created, createdMatch)
+            try {
+                val match = call.receive<Match>()
+                val createdMatch = matchService.createMatch(match)
+                call.respond(HttpStatusCode.Created, createdMatch)
+            } catch (e: IllegalArgumentException) {
+                call.respond(HttpStatusCode.BadRequest, e.message ?: "Invalid request")
+            }
         }
 
         put("/{id}") {
+            try {
+                val id = call.parameters["id"] ?: return@put call.respond(HttpStatusCode.BadRequest)
+                val match = call.receive<Match>()
+                val updatedMatch = matchService.updateMatch(id, match)
+                if (updatedMatch == null) {
+                    call.respond(HttpStatusCode.NotFound)
+                } else {
+                    call.respond(updatedMatch)
+                }
+            } catch (e: IllegalArgumentException) {
+                call.respond(HttpStatusCode.BadRequest, e.message ?: "Invalid request")
+            }
+        }
+
+        put("/{id}/score") {
             val id = call.parameters["id"] ?: return@put call.respond(HttpStatusCode.BadRequest)
-            val match = call.receive<Match>()
-            val updatedMatch = matchService.updateMatch(id, match)
+            val sets = call.receive<List<MatchSet>>()
+            val updatedMatch = matchService.updateScore(id, sets)
             if (updatedMatch == null) {
                 call.respond(HttpStatusCode.NotFound)
             } else {

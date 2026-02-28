@@ -1,7 +1,8 @@
 {
 	"info": {
-		"_postman_id": "c6a2e482-1c7b-4b2a-8d1e-8e8e8e8e8e8e",
+		"_postman_id": "a2e3d4f5-b6c7-4d8e-9f0a-1b2c3d4e5f6a",
 		"name": "Tennis API",
+		"description": "API för hantering av tennis- och padelmatcher (Singel, Dubbel, etc.)",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
 	},
 	"item": [
@@ -55,7 +56,7 @@
 					"response": []
 				},
 				{
-					"name": "Create Match",
+					"name": "Create Single Match",
 					"request": {
 						"method": "POST",
 						"header": [
@@ -66,7 +67,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"id\": \"match-123\",\n  \"team1\": {\n    \"id\": \"team-1\",\n    \"players\": [\n      { \"id\": \"p-1\", \"name\": \"Roger Federer\" },\n      { \"id\": \"p-2\", \"name\": \"Rafael Nadal\" }\n    ]\n  },\n  \"team2\": {\n    \"id\": \"team-2\",\n    \"players\": [\n      { \"id\": \"p-3\", \"name\": \"Novak Djokovic\" },\n      { \"id\": \"p-4\", \"name\": \"Andy Murray\" }\n    ]\n  },\n  \"config\": {\n    \"maxSets\": 3,\n    \"timeBased\": false,\n    \"tieBreak\": true\n  },\n  \"status\": \"PENDING\",\n  \"startTime\": \"2023-10-27T10:00:00Z\",\n  \"endTime\": null,\n  \"sets\": [\n    { \"id\": \"set-1\", \"team1Score\": 6, \"team2Score\": 4 }\n  ],\n  \"isPublic\": true\n}"
+							"raw": "{\n  \"id\": \"single-123\",\n  \"team1\": {\n    \"id\": \"t1\",\n    \"players\": [\n      { \"id\": \"p1\", \"name\": \"Roger Federer\" }\n    ]\n  },\n  \"team2\": {\n    \"id\": \"t2\",\n    \"players\": [\n      { \"id\": \"p2\", \"name\": \"Rafael Nadal\" }\n    ]\n  },\n  \"config\": {\n    \"maxSets\": 3,\n    \"timeBased\": false,\n    \"tieBreak\": true,\n    \"matchType\": \"SINGLE\"\n  },\n  \"status\": \"PENDING\",\n  \"startTime\": \"2024-03-01T10:00:00Z\",\n  \"isPublic\": true\n}"
 						},
 						"url": {
 							"raw": "{{baseUrl}}/match",
@@ -81,7 +82,33 @@
 					"response": []
 				},
 				{
-					"name": "Update Match",
+					"name": "Create Double Match",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"double-456\",\n  \"team1\": {\n    \"id\": \"t1\",\n    \"players\": [\n      { \"id\": \"p1\", \"name\": \"Bob Bryan\" },\n      { \"id\": \"p2\", \"name\": \"Mike Bryan\" }\n    ]\n  },\n  \"team2\": {\n    \"id\": \"t2\",\n    \"players\": [\n      { \"id\": \"p3\", \"name\": \"Jamie Murray\" },\n      { \"id\": \"p4\", \"name\": \"Bruno Soares\" }\n    ]\n  },\n  \"config\": {\n    \"maxSets\": 3,\n    \"timeBased\": false,\n    \"tieBreak\": true,\n    \"matchType\": \"DOUBLE\"\n  },\n  \"status\": \"PENDING\",\n  \"startTime\": \"2024-03-01T14:00:00Z\",\n  \"isPublic\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/match",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"match"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Score",
 					"request": {
 						"method": "PUT",
 						"header": [
@@ -92,21 +119,22 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"id\": \"match-123\",\n  \"team1\": {\n    \"id\": \"team-1\",\n    \"players\": [\n      { \"id\": \"p-1\", \"name\": \"Roger Federer\" },\n      { \"id\": \"p-2\", \"name\": \"Rafael Nadal\" }\n    ]\n  },\n  \"team2\": {\n    \"id\": \"team-2\",\n    \"players\": [\n      { \"id\": \"p-3\", \"name\": \"Novak Djokovic\" },\n      { \"id\": \"p-4\", \"name\": \"Andy Murray\" }\n    ]\n  },\n  \"config\": {\n    \"maxSets\": 3,\n    \"timeBased\": false,\n    \"tieBreak\": true\n  },\n  \"status\": \"IN_PROGRESS\",\n  \"startTime\": \"2023-10-27T10:00:00Z\",\n  \"endTime\": null,\n  \"sets\": [\n    { \"id\": \"set-1\", \"team1Score\": 6, \"team2Score\": 4 },\n    { \"id\": \"set-2\", \"team1Score\": 2, \"team2Score\": 1 }\n  ],\n  \"isPublic\": true\n}"
+							"raw": "[\n  { \"id\": \"set-1\", \"team1Score\": 6, \"team2Score\": 4 },\n  { \"id\": \"set-2\", \"team1Score\": 3, \"team2Score\": 6 },\n  { \"id\": \"set-3\", \"team1Score\": 7, \"team2Score\": 5 }\n]"
 						},
 						"url": {
-							"raw": "{{baseUrl}}/match/:id",
+							"raw": "{{baseUrl}}/match/:id/score",
 							"host": [
 								"{{baseUrl}}"
 							],
 							"path": [
 								"match",
-								":id"
+								":id",
+								"score"
 							],
 							"variable": [
 								{
 									"key": "id",
-									"value": "match-123"
+									"value": "double-456"
 								}
 							]
 						}
