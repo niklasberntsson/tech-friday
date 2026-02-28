@@ -1,0 +1,150 @@
+{
+	"info": {
+		"_postman_id": "c6a2e482-1c7b-4b2a-8d1e-8e8e8e8e8e8e",
+		"name": "Tennis API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Check Health",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/health",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"health"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Match",
+			"item": [
+				{
+					"name": "Get Match",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/match/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"match",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "match-123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Match",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"match-123\",\n  \"team1\": {\n    \"id\": \"team-1\",\n    \"players\": [\n      { \"id\": \"p-1\", \"name\": \"Roger Federer\" },\n      { \"id\": \"p-2\", \"name\": \"Rafael Nadal\" }\n    ]\n  },\n  \"team2\": {\n    \"id\": \"team-2\",\n    \"players\": [\n      { \"id\": \"p-3\", \"name\": \"Novak Djokovic\" },\n      { \"id\": \"p-4\", \"name\": \"Andy Murray\" }\n    ]\n  },\n  \"config\": {\n    \"maxSets\": 3,\n    \"timeBased\": false,\n    \"tieBreak\": true\n  },\n  \"status\": \"PENDING\",\n  \"startTime\": \"2023-10-27T10:00:00Z\",\n  \"endTime\": null,\n  \"sets\": [\n    { \"id\": \"set-1\", \"team1Score\": 6, \"team2Score\": 4 }\n  ],\n  \"isPublic\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/match",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"match"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Match",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"match-123\",\n  \"team1\": {\n    \"id\": \"team-1\",\n    \"players\": [\n      { \"id\": \"p-1\", \"name\": \"Roger Federer\" },\n      { \"id\": \"p-2\", \"name\": \"Rafael Nadal\" }\n    ]\n  },\n  \"team2\": {\n    \"id\": \"team-2\",\n    \"players\": [\n      { \"id\": \"p-3\", \"name\": \"Novak Djokovic\" },\n      { \"id\": \"p-4\", \"name\": \"Andy Murray\" }\n    ]\n  },\n  \"config\": {\n    \"maxSets\": 3,\n    \"timeBased\": false,\n    \"tieBreak\": true\n  },\n  \"status\": \"IN_PROGRESS\",\n  \"startTime\": \"2023-10-27T10:00:00Z\",\n  \"endTime\": null,\n  \"sets\": [\n    { \"id\": \"set-1\", \"team1Score\": 6, \"team2Score\": 4 },\n    { \"id\": \"set-2\", \"team1Score\": 2, \"team2Score\": 1 }\n  ],\n  \"isPublic\": true\n}"
+						},
+						"url": {
+							"raw": "{{baseUrl}}/match/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"match",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "match-123"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Match",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/match/:id",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"match",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "match-123"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
