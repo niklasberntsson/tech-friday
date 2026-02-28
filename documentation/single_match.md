@@ -51,7 +51,7 @@ type MatchConfig struct {
 
 ## Endpoints
 
-GET /match/{id} // Get a single match by id
+GET /match/{id} // Get a single match by id with match configuration
 POST /match // Create a new single match
 PUT /match/{id} // Update a single match by id
 DELETE /match/{id} // Delete a single match by id
@@ -59,6 +59,5 @@ DELETE /match/{id} // Delete a single match by id
 ## Considerations
 
 * There will be more types of matches in the future. **This needs to be considered when designing the API.**
-
 * The score update endpoint will be used for both regular sets and time based matches.
 * A match can be private (only visible to participants) or public .
